@@ -4,6 +4,7 @@
 
 - **双传输模式**：Streamable HTTP（远程/公网，可选 Cloudflare Named Tunnel）+ stdio（`node src/server.mjs --stdio`，本地 CLI 直连）
 - **默认安全策略**：默认 `allowAllPaths: false`、`requireBearerHeader: true`、监听 `127.0.0.1` 回环地址，路径与符号链接均经过沙箱校验
+- **灵感来源**：设计思路深受 Windows 平台项目 [441777523/gemini-local-master-hub](https://github.com/441777523/gemini-local-master-hub) 启发，针对 macOS 无头开发与常驻场景从零独立实现（详见文末 [致谢与灵感来源](#致谢与灵感来源)）
 
 ---
 
@@ -163,3 +164,20 @@ node scripts/verify.mjs --public
 - **路径沙箱与符号链接防逃逸**：默认 `allowAllPaths: false`，所有文件读写、搜索、脚本与派单 `cwd` 均通过 `resolveSafePath` 严格限制在 `allowedRoots` 内，同时校验符号链接真实解析路径，拒绝 `/etc/passwd` 等越界访问。
 - **软删除与命令护栏**：`fs_manage delete` 会将文件移动至 `data/trash/` 而非永久删除；`run_shell` 拦截危险破坏性命令（如 `rm -rf /`、`sudo`、`mkfs`、`diskutil erase`）；所有关键调用均脱敏写入 `data/audit.log`。
 - **开源协议**：本项目基于 [MIT License](LICENSE) 开源。
+
+---
+
+## 致谢与灵感来源
+
+本项目在架构设计与核心交互思路上深受 **[441777523/gemini-local-master-hub](https://github.com/441777523/gemini-local-master-hub)**（面向 Windows 平台，基于 GNU AGPL-3.0 开源）启发，谨在此向原作者致谢。主要借鉴与演进自原项目的设计思路包括：
+
+- **远程打通架构**：通过 Streamable HTTP & stdio 双模 MCP Hub 搭配 Cloudflare Named Tunnel，将 Gemini 网页版 / 桌面端 / 手机端 Custom Apps 与本地开发环境打通；
+- **面向网页端的高密度工具设计**：通过批处理接口压缩调用轮次，并采用 Max-Min 公平配额截断输出，避免大文件或并发搜索撑爆上下文；
+- **浏览器与 Agent 桥接模式**：`chrome-devtools-mcp` 自动附着与隔离回退桥接，以及面向本机 `agy` CLI 的异步派单、持久化状态与分页日志追踪机制；
+- **纵深安全实践**：高熵 `secretPath` 常量时间校验、防伪造代理头与按源 IP 403/429 限流，以及基于 `realpath` 的符号链接路径沙箱防逃逸校验。
+
+### 与原始仓库的定位差异
+
+`gemini-mac-mcp-hub` 是针对 **macOS 无头开发与 Mac mini 24/7 常驻运行场景**从零独立编写的实现，未包含原项目的 Windows 桌面 GUI 键鼠自动化（`cua-driver`）、WinRT OCR、模板匹配及 PowerShell 封装，精简聚焦为 17 个核心无头工具，并补充了 macOS 原生 `launchd` 服务管理、`caffeinate` 防休眠、`scutil --proxy` 代理透传与 `zsh` 执行环境适配。
+
+如果你使用的是 **Windows 平台**，或需要完整的**桌面软件 GUI 键鼠操控与屏幕 OCR / 图像识别自动化**能力，强烈建议直接使用原项目：[441777523/gemini-local-master-hub](https://github.com/441777523/gemini-local-master-hub)。
