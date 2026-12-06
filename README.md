@@ -2,6 +2,7 @@
 
 面向 macOS（Mac mini 24/7 常驻场景）的 Streamable HTTP & stdio 双模 MCP Hub，打通 **Gemini 网页版 / 桌面端 Custom Apps / 手机端 Gemini App** 与本地 macOS 开发环境、Chrome DevTools 浏览器调试及 Antigravity CLI（`agy`）异步任务调度。
 
+- **环境与依赖**：Node.js `>= 20.0.0`（`package.json` `engines.node`）、`npm`、`git`，以及按需安装的 `rg`（ripgrep）、`python3`、`cloudflared`、`agy`（Antigravity CLI）与 Chrome 浏览器
 - **双传输模式**：Streamable HTTP（远程/公网，可选 Cloudflare Named Tunnel）+ stdio（`node src/server.mjs --stdio`，本地 CLI 直连）
 - **默认安全策略**：默认 `allowAllPaths: false`、`requireBearerHeader: true`、监听 `127.0.0.1` 回环地址，路径与符号链接均经过沙箱校验
 - **灵感来源**：设计思路深受 Windows 平台项目 [441777523/gemini-local-master-hub](https://github.com/441777523/gemini-local-master-hub) 启发，针对 macOS 无头开发与常驻场景从零独立实现（详见文末 [致谢与灵感来源](#致谢与灵感来源)）
@@ -9,7 +10,7 @@
 > **给 Agent / `agy` 的一键安装指导提示词（可直接复制发给 `agy` 执行）**：
 > ```text
 > 请在当前 macOS 环境自动安装并初始化 gemini-mac-mcp-hub：
-> 1. 检查 Node.js（建议 >= 18）、npm、git 以及可选依赖（rg / python3 / cloudflared / agy）的可用性；若当前不在仓库内，先克隆 https://github.com/yuanyang749/gemini-mac-mcp-hub.git 并进入目录。
+> 1. 检查 Node.js（>= 20.0.0）、npm、git 以及可选依赖（rg / python3 / cloudflared / agy）的可用性；若当前不在仓库内，先克隆 https://github.com/yuanyang749/gemini-mac-mcp-hub.git 并进入目录。
 > 2. 执行 `npm install` 安装依赖。
 > 3. 若不存在 `config.json`，从 `config.example.json` 复制生成 `config.json`（`chmod 600 config.json`），使用高熵随机值替换 `secretPath`（`/mcp-<32位hex>`）与 `bearerToken`（`<48位hex>`），保持 `requireBearerHeader: true` 与 `allowAllPaths: false`，并将 `allowedRoots` 与 `defaultCwd` 设为当前用户安全工作目录（如 `~/Documents/Playground`）；若用户提供了 `publicDomain` 或 Cloudflare Tunnel 配置需求再一并写入。
 > 4. 运行 `npm run verify`（或本地健康检查）验证基础服务与工具可用性；仅在用户明确要求后台常驻或公网隧道时再执行 `bash scripts/hub-ctl.sh install-launchd` 或启动 `npm run daemon`，并在完成后向我汇报配置摘要与连接信息（注意不要泄露完整密钥）。
@@ -22,7 +23,7 @@
 ### 1. 安装依赖与初始化配置
 
 ```bash
-git clone <your-repo-url> gemini-mac-mcp-hub
+git clone https://github.com/yuanyang749/gemini-mac-mcp-hub.git
 cd gemini-mac-mcp-hub
 npm install
 cp config.example.json config.json
