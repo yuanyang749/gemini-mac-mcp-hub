@@ -135,6 +135,8 @@ node scripts/verify.mjs --public
    - 建议对高频、只读及轮询类工具选择 **「Always allow / 始终允许」**：
      `project_bootstrap`、`batch_search`、`batch_read`、`git_inspect`、`get_task_status`、`wait_task`、`list_tasks`、`antigravity_sessions`、`local_memory`、`browser_devtools`。
    - 对写入与执行类工具（`batch_edit`、`write_file`、`fs_manage`、`run_shell`、`run_script`、`dispatch_antigravity`、`cancel_task`），可根据信任程度选择「始终允许」或保留单次审批；若经常从手机端远程无人值守派单，建议至少对任务管理与只读查询工具开启「始终允许」。
+4. **导入配套 Skill（推荐）**：
+   - 在 Gemini 网页版进入 **Customize（自定义）-> Skills**，新建或导入仓库自带的 [`skills/mac-dev-hub/SKILL.md`](skills/mac-dev-hub/SKILL.md)（按自己的 `allowedRoots` 替换目录示例）；之后在任意对话中直接输入 `/mac-dev-hub` 或 `@mac-dev-hub` 即可按最佳工具调用策略指挥本地 Mac。
 
 ---
 
