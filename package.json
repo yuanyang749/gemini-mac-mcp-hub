@@ -1,6 +1,7 @@
 {
   "name": "gemini-mac-mcp-hub",
   "version": "1.0.0",
+  "license": "AGPL-3.0-only",
   "type": "module",
   "description": "macOS Streamable HTTP & stdio MCP hub for Gemini Web/Desktop/App with Chrome DevTools, local batch tools, and Antigravity (agy) async dispatch.",
   "bin": {

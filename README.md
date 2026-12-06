@@ -163,7 +163,7 @@ node scripts/verify.mjs --public
 - **防爆破限流**：仅当 TCP 来源为本机回环（`127.0.0.1` / `::1`）且 `trustProxyHeaders !== false` 时信任 `cf-connecting-ip`；60 秒窗口内鉴权失败超过 30 次自动返回 `429`（`Retry-After: 60`）。
 - **路径沙箱与符号链接防逃逸**：默认 `allowAllPaths: false`，所有文件读写、搜索、脚本与派单 `cwd` 均通过 `resolveSafePath` 严格限制在 `allowedRoots` 内，同时校验符号链接真实解析路径，拒绝 `/etc/passwd` 等越界访问。
 - **软删除与命令护栏**：`fs_manage delete` 会将文件移动至 `data/trash/` 而非永久删除；`run_shell` 拦截危险破坏性命令（如 `rm -rf /`、`sudo`、`mkfs`、`diskutil erase`）；所有关键调用均脱敏写入 `data/audit.log`。
-- **开源协议**：本项目基于 [MIT License](LICENSE) 开源。
+- **开源协议**：本项目基于 [GNU AGPL-3.0](LICENSE) 开源（与灵感来源项目保持一致；个人与开源项目可免费使用，任何修改、二次分发或基于本项目对外提供网络服务的衍生版本须遵循 AGPL-3.0 协议开源全部对应源码）。
 
 ---
 
