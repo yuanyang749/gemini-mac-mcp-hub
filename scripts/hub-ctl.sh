@@ -127,6 +127,9 @@ cmd_install_launchd() {
   stop_pid_fallback
   mkdir -p "$HOME/Library/LaunchAgents" "$LOGS_DIR"
 
+  local node_exe
+  node_exe="$(resolve_node_bin)"
+
   cat > "$PLIST_PATH" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
