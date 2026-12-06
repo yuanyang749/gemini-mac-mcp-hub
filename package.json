@@ -1,0 +1,24 @@
+{
+  "name": "gemini-mac-mcp-hub",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "macOS Streamable HTTP & stdio MCP hub for Gemini Web/Desktop/App with Chrome DevTools, local batch tools, and Antigravity (agy) async dispatch.",
+  "bin": {
+    "gemini-mac-mcp-hub": "./src/run-all.mjs",
+    "gemini-mac-mcp-hub-server": "./src/server.mjs"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "start:stdio": "node src/server.mjs --stdio",
+    "daemon": "node src/run-all.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "chrome-devtools-mcp": "^1.15.0",
+    "zod": "^4.6.7"
+  }
+}

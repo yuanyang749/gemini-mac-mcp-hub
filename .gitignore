@@ -1,0 +1,8 @@
+node_modules/
+config.json
+tunnel-config.yml
+current-public-url.txt
+data/
+logs/
+*.log
+.DS_Store

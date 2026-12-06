@@ -1,0 +1,27 @@
+{
+  "host": "127.0.0.1",
+  "port": 28790,
+  "secretPath": "/mcp-REPLACE_WITH_32_HEX",
+  "bearerToken": "REPLACE_WITH_48_HEX",
+  "requireBearerHeader": true,
+  "trustProxyHeaders": true,
+  "publicDomain": "mcp.example.com",
+  "tunnelName": "gemini-mac-mcp-hub",
+  "tunnelProtocol": "http2",
+  "preventSystemSleep": true,
+  "allowAllPaths": false,
+  "allowedRoots": [
+    "~/Documents/Playground"
+  ],
+  "defaultCwd": "~/Documents/Playground",
+  "agyPath": "~/.local/bin/agy",
+  "agyDefaultModel": "",
+  "agyDefaultEffort": "medium",
+  "nodePath": "~/.local/bin/node",
+  "pythonPath": "/opt/homebrew/bin/python3",
+  "rgPath": "/opt/homebrew/bin/rg",
+  "chromeDevtoolsBrowserUrl": "auto",
+  "chromeDevtoolsUserDataDir": "",
+  "chromeDevtoolsIsolated": false,
+  "maxOutputChars": 32000
+}
